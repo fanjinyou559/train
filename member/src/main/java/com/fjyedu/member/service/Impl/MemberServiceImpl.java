@@ -11,6 +11,6 @@ public class MemberServiceImpl implements MemberService {
     private MemberMapper memberMapper;
     @Override
     public int getCount() {
-        return memberMapper.count();
+        return Math.toIntExact(memberMapper.countByExample(null));
     }
 }
