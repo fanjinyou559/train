@@ -1,6 +1,9 @@
 package com.fjyedu.member.service;
 
+import com.fjyedu.common.resp.PageResp;
+import com.fjyedu.member.req.PassengerQueryReq;
 import com.fjyedu.member.req.PassengerSaveReq;
+import com.fjyedu.member.resp.PassengerQueryResp;
 
 public interface PassengerService {
     /**
@@ -8,4 +11,11 @@ public interface PassengerService {
      * @param passengerSaveReq
      */
     void save(PassengerSaveReq passengerSaveReq);
+
+    /**
+     * 分页查询乘客列表
+     * @param req
+     * @return
+     */
+    PageResp<PassengerQueryResp> queryList(PassengerQueryReq req);
 }

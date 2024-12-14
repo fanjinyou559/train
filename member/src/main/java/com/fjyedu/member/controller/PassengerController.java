@@ -1,14 +1,15 @@
 package com.fjyedu.member.controller;
 
+import com.fjyedu.common.context.LoginMemberContext;
 import com.fjyedu.common.resp.CommonResp;
+import com.fjyedu.common.resp.PageResp;
+import com.fjyedu.member.req.PassengerQueryReq;
 import com.fjyedu.member.req.PassengerSaveReq;
+import com.fjyedu.member.resp.PassengerQueryResp;
 import com.fjyedu.member.service.PassengerService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/passenger")
@@ -25,6 +26,18 @@ public class PassengerController {
     public CommonResp save(@Valid @RequestBody PassengerSaveReq passengerSaveReq){
         passengerService.save(passengerSaveReq);
         return CommonResp.ok();
+    }
+
+    /**
+     * 分页查询乘客列表
+     * @param req
+     * @return
+     */
+    @GetMapping("/query-list")
+    public CommonResp<PageResp<PassengerQueryResp>> queryList(@Valid PassengerQueryReq req) {
+        req.setMemberId(LoginMemberContext.getId());
+        PageResp<PassengerQueryResp> list = passengerService.queryList(req);
+        return new CommonResp<>(list);
     }
 
 }
