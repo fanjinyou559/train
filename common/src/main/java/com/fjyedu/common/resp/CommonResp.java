@@ -34,6 +34,10 @@ public class CommonResp<T> {
         return new CommonResp(content);
     }
 
+    public static<T> CommonResp ok(){
+        return new CommonResp();
+    }
+
 
     public boolean getSuccess() {
         return success;
