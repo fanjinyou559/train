@@ -1,26 +1,31 @@
-GET http://localhost:8001/member/hello
+GET http://localhost:8001/member/member/hello
 Accept: application/json
 ###
 
-GET http://localhost:8000/member/hello
-Accept: application/json
-###
 
-GET http://localhost:8000/member/count
+GET http://localhost:8000/member/member/count
 Accept: application/json
 token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJuYmYiOjE3MzQxNDQwNzgsIm1vYmlsZSI6IjEzMDAwMDAwMDAwIiwiaWQiOjE4NjU2NzI4ODYzMDg3MDQyNTYsImV4cCI6MTczNDIzMDQ3OCwiaWF0IjoxNzM0MTQ0MDc4fQ.YYbSoBeNMUBtjcuszbL7O_sLwhlrJdywpulDZL2Rfag
 
 ###
-POST http://localhost:8000/member/register
+POST http://localhost:8000/member/member/register
 Content-Type: application/x-www-form-urlencoded
 
 mobile=123456
 
 ###
-
-POST http://localhost:8000/member/login
+POST http://localhost:8000/member/member/login
 Content-Type: application/x-www-form-urlencoded
 
-mobile=
+###
+POST http://localhost:8001/member/passenger/save
+Content-Type: application/json
+
+{
+  "memberId": "1234",
+  "name": "zhangsan",
+  "idCard": "123321",
+  "type": 1
+}
 
 ###
