@@ -7,7 +7,7 @@ logging:
   level:
     com:
       fjyedu:
-        member:
+        business:
           mapper: trace
 
 
