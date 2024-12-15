@@ -1,0 +1,28 @@
+package com.fjyedu.business.service;
+
+import com.fjyedu.common.resp.PageResp;
+import com.fjyedu.business.req.DailyTrainSeatQueryReq;
+import com.fjyedu.business.req.DailyTrainSeatSaveReq;
+import com.fjyedu.business.resp.DailyTrainSeatQueryResp;
+
+public interface DailyTrainSeatService {
+    /**
+     * 新增
+     * @param dailyTrainSeatSaveReq
+     */
+    void save(DailyTrainSeatSaveReq dailyTrainSeatSaveReq);
+
+    /**
+     * 分页查询
+     * @param req
+     * @return
+     */
+    PageResp<DailyTrainSeatQueryResp> queryList(DailyTrainSeatQueryReq req);
+
+    /**
+     * 删除
+     * @param id
+     * @return
+     */
+    void delete(Long id);
+}
