@@ -10,6 +10,12 @@ spring:
           #uri: lb://member
           uri: http://127.0.0.1:8001
 
+        - id: business
+          predicates:
+            - Path=/business/**
+          #uri: lb://business
+          uri: http://127.0.0.1:8002
+
       globalcors:
         cors-configurations:
           '[/**]':

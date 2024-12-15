@@ -1,0 +1,21 @@
+server:
+  port: 8002
+  servlet:
+    context-path: /business
+
+logging:
+  level:
+    com:
+      fjyedu:
+        member:
+          mapper: trace
+
+
+mybatis:
+  mapper-locations: classpath:/mapper/**/*.xml
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    password: train
+    url: jdbc:mysql://localhost/train_business?characterEncoding=UTF8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: train_business
