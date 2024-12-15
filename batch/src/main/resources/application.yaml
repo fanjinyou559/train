@@ -1,0 +1,21 @@
+server:
+  port: 8003
+  servlet:
+    context-path: /batch
+
+logging:
+  level:
+    com:
+      fjyedu:
+        batch:
+          mapper: trace
+
+
+mybatis:
+  mapper-locations: classpath:/mapper/**/*.xml
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    password: train
+    url: jdbc:mysql://localhost/train_batch?characterEncoding=UTF8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: train_batch
