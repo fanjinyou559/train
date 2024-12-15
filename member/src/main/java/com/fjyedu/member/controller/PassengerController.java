@@ -40,4 +40,15 @@ public class PassengerController {
         return new CommonResp<>(list);
     }
 
+    /**
+     * 删除乘客
+     * @param id
+     * @return
+     */
+    @DeleteMapping("/delete/{id}")
+    public CommonResp delete(@PathVariable Long id) {
+        passengerService.delete(id);
+        return CommonResp.ok();
+    }
+
 }

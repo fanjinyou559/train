@@ -18,4 +18,11 @@ public interface PassengerService {
      * @return
      */
     PageResp<PassengerQueryResp> queryList(PassengerQueryReq req);
+
+    /**
+     * 删除乘客
+     * @param id
+     * @return
+     */
+    void delete(Long id);
 }
