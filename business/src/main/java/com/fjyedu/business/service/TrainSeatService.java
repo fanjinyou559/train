@@ -25,4 +25,10 @@ public interface TrainSeatService {
      * @return
      */
     void delete(Long id);
+
+    /**
+     * 自动生成座位
+     * @param trainCode
+     */
+    void genTrainSeat(String trainCode);
 }
