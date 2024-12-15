@@ -1,0 +1,28 @@
+package com.fjyedu.business.service;
+
+import com.fjyedu.common.resp.PageResp;
+import com.fjyedu.business.req.TrainQueryReq;
+import com.fjyedu.business.req.TrainSaveReq;
+import com.fjyedu.business.resp.TrainQueryResp;
+
+public interface TrainService {
+    /**
+     * 新增
+     * @param trainSaveReq
+     */
+    void save(TrainSaveReq trainSaveReq);
+
+    /**
+     * 分页查询
+     * @param req
+     * @return
+     */
+    PageResp<TrainQueryResp> queryList(TrainQueryReq req);
+
+    /**
+     * 删除
+     * @param id
+     * @return
+     */
+    void delete(Long id);
+}
