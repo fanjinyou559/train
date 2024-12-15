@@ -7,7 +7,7 @@ import com.fjyedu.${module}.req.${Domain}QueryReq;
 import com.fjyedu.${module}.req.${Domain}SaveReq;
 import com.fjyedu.${module}.resp.${Domain}QueryResp;
 import com.fjyedu.${module}.service.${Domain}Service;
-import jakarta.annotation.Resource;
+import org.springframework.beans.factory.annotation.Autowired;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
