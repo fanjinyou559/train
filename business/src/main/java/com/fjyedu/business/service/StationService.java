@@ -5,6 +5,8 @@ import com.fjyedu.business.req.StationQueryReq;
 import com.fjyedu.business.req.StationSaveReq;
 import com.fjyedu.business.resp.StationQueryResp;
 
+import java.util.List;
+
 public interface StationService {
     /**
      * 新增
@@ -25,4 +27,6 @@ public interface StationService {
      * @return
      */
     void delete(Long id);
+
+    List<StationQueryResp> queryAll();
 }

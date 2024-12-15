@@ -5,6 +5,8 @@ import com.fjyedu.business.req.TrainQueryReq;
 import com.fjyedu.business.req.TrainSaveReq;
 import com.fjyedu.business.resp.TrainQueryResp;
 
+import java.util.List;
+
 public interface TrainService {
     /**
      * 新增
@@ -25,4 +27,6 @@ public interface TrainService {
      * @return
      */
     void delete(Long id);
+
+    List<TrainQueryResp> queryAll();
 }
