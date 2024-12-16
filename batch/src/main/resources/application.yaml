@@ -19,3 +19,5 @@ spring:
     password: train
     url: jdbc:mysql://localhost/train_batch?characterEncoding=UTF8&autoReconnect=true&serverTimezone=Asia/Shanghai
     username: train_batch
+  application:
+    name: batch
