@@ -6,9 +6,7 @@ import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.fjyedu.business.domain.Train;
-import com.fjyedu.business.service.DailyTrainStationService;
-import com.fjyedu.business.service.TrainSeatService;
-import com.fjyedu.business.service.TrainService;
+import com.fjyedu.business.service.*;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.fjyedu.common.resp.PageResp;
@@ -19,7 +17,6 @@ import com.fjyedu.business.mapper.DailyTrainMapper;
 import com.fjyedu.business.req.DailyTrainQueryReq;
 import com.fjyedu.business.req.DailyTrainSaveReq;
 import com.fjyedu.business.resp.DailyTrainQueryResp;
-import com.fjyedu.business.service.DailyTrainService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -42,6 +39,8 @@ public class DailyTrainServiceImpl implements DailyTrainService{
     private TrainService trainService;
     @Autowired
     private DailyTrainStationService dailyTrainStationService;
+    @Autowired
+    private DailyTrainCarriageService dailyTrainCarriageService;
 
     public void save(DailyTrainSaveReq req) {
         DateTime now = DateTime.now();
@@ -123,7 +122,8 @@ public class DailyTrainServiceImpl implements DailyTrainService{
         // 生成该车次的车站数据
         dailyTrainStationService.genDaily(date, train.getCode());
 
-
+        // 生成该车次的车厢数据
+        dailyTrainCarriageService.genDaily(date, train.getCode());
         LOG.info("生成日期【{}】车次【{}】的信息结束", DateUtil.formatDate(date), train.getCode());
     }
 }
