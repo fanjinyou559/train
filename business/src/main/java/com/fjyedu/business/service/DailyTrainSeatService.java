@@ -5,6 +5,8 @@ import com.fjyedu.business.req.DailyTrainSeatQueryReq;
 import com.fjyedu.business.req.DailyTrainSeatSaveReq;
 import com.fjyedu.business.resp.DailyTrainSeatQueryResp;
 
+import java.util.Date;
+
 public interface DailyTrainSeatService {
     /**
      * 新增
@@ -25,4 +27,11 @@ public interface DailyTrainSeatService {
      * @return
      */
     void delete(Long id);
+
+    /**
+     * 生成每日车次座位信息
+     * @param date
+     * @param trainCode
+     */
+    void genDaily(Date date, String trainCode);
 }

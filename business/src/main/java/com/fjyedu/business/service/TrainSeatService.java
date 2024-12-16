@@ -1,9 +1,12 @@
 package com.fjyedu.business.service;
 
+import com.fjyedu.business.domain.TrainSeat;
 import com.fjyedu.common.resp.PageResp;
 import com.fjyedu.business.req.TrainSeatQueryReq;
 import com.fjyedu.business.req.TrainSeatSaveReq;
 import com.fjyedu.business.resp.TrainSeatQueryResp;
+
+import java.util.List;
 
 public interface TrainSeatService {
     /**
@@ -31,4 +34,11 @@ public interface TrainSeatService {
      * @param trainCode
      */
     void genTrainSeat(String trainCode);
+
+    /**
+     * 根据车次查询座位信息
+     * @param trainCode
+     * @return
+     */
+    List<TrainSeat> selectByTrainCode(String trainCode);
 }
