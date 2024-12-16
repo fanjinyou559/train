@@ -5,6 +5,8 @@ import com.fjyedu.business.req.DailyTrainQueryReq;
 import com.fjyedu.business.req.DailyTrainSaveReq;
 import com.fjyedu.business.resp.DailyTrainQueryResp;
 
+import java.util.Date;
+
 public interface DailyTrainService {
     /**
      * 新增
@@ -25,4 +27,10 @@ public interface DailyTrainService {
      * @return
      */
     void delete(Long id);
+
+    /**
+     * 生成每日车次数据
+     * @param date
+     */
+    void genDaily(Date date);
 }

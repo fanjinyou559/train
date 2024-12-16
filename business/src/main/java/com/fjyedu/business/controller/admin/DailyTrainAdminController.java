@@ -9,7 +9,10 @@ import com.fjyedu.business.resp.DailyTrainQueryResp;
 import com.fjyedu.business.service.DailyTrainService;
 import org.springframework.beans.factory.annotation.Autowired;
 import jakarta.validation.Valid;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Date;
 
 @RestController
 @RequestMapping("/admin/daily-train")
@@ -34,6 +37,12 @@ public class DailyTrainAdminController {
     public CommonResp<Object> delete(@PathVariable Long id) {
         dailyTrainService.delete(id);
         return new CommonResp<>();
+    }
+
+    @GetMapping("/gen-daily/{date}")
+    public CommonResp genDaily(@PathVariable @DateTimeFormat(pattern = "yyyy-MM-dd") Date date) {
+        dailyTrainService.genDaily(date);
+        return CommonResp.ok();
     }
 
 }

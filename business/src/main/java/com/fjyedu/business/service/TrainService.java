@@ -1,5 +1,6 @@
 package com.fjyedu.business.service;
 
+import com.fjyedu.business.domain.Train;
 import com.fjyedu.common.resp.PageResp;
 import com.fjyedu.business.req.TrainQueryReq;
 import com.fjyedu.business.req.TrainSaveReq;
@@ -29,4 +30,6 @@ public interface TrainService {
     void delete(Long id);
 
     List<TrainQueryResp> queryAll();
+
+    List<Train> selectAll();
 }
