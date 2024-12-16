@@ -6,6 +6,7 @@ import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.fjyedu.business.domain.Train;
+import com.fjyedu.business.service.DailyTrainStationService;
 import com.fjyedu.business.service.TrainSeatService;
 import com.fjyedu.business.service.TrainService;
 import com.github.pagehelper.PageHelper;
@@ -39,6 +40,9 @@ public class DailyTrainServiceImpl implements DailyTrainService{
 
     @Autowired
     private TrainService trainService;
+    @Autowired
+    private DailyTrainStationService dailyTrainStationService;
+
     public void save(DailyTrainSaveReq req) {
         DateTime now = DateTime.now();
         DailyTrain dailyTrain = BeanUtil.copyProperties(req, DailyTrain.class);
@@ -115,6 +119,10 @@ public class DailyTrainServiceImpl implements DailyTrainService{
         dailyTrain.setUpdateTime(now);
         dailyTrain.setDate(date);
         dailyTrainMapper.insert(dailyTrain);
+
+        // 生成该车次的车站数据
+        dailyTrainStationService.genDaily(date, train.getCode());
+
 
         LOG.info("生成日期【{}】车次【{}】的信息结束", DateUtil.formatDate(date), train.getCode());
     }

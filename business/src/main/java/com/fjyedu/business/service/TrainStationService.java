@@ -1,9 +1,12 @@
 package com.fjyedu.business.service;
 
+import com.fjyedu.business.domain.TrainStation;
 import com.fjyedu.common.resp.PageResp;
 import com.fjyedu.business.req.TrainStationQueryReq;
 import com.fjyedu.business.req.TrainStationSaveReq;
 import com.fjyedu.business.resp.TrainStationQueryResp;
+
+import java.util.List;
 
 public interface TrainStationService {
     /**
@@ -25,4 +28,11 @@ public interface TrainStationService {
      * @return
      */
     void delete(Long id);
+
+    /**
+     * 根据车次编号查询车站
+     * @param trainCode
+     * @return
+     */
+    List<TrainStation> selectByTrainCode(String trainCode);
 }
