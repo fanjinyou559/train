@@ -1,9 +1,12 @@
 package com.fjyedu.business.service;
 
+import com.fjyedu.business.domain.DailyTrain;
 import com.fjyedu.common.resp.PageResp;
 import com.fjyedu.business.req.DailyTrainTicketQueryReq;
 import com.fjyedu.business.req.DailyTrainTicketSaveReq;
 import com.fjyedu.business.resp.DailyTrainTicketQueryResp;
+
+import java.util.Date;
 
 public interface DailyTrainTicketService {
     /**
@@ -25,4 +28,12 @@ public interface DailyTrainTicketService {
      * @return
      */
     void delete(Long id);
+
+    /**
+     * 生成指定日期的余票信息
+     * @param dailyTrain
+     * @param date
+     * @param trainCode
+     */
+    public void genDaily(DailyTrain dailyTrain, Date date, String trainCode);
 }
