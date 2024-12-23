@@ -34,4 +34,13 @@ public interface DailyTrainSeatService {
      * @param trainCode
      */
     void genDaily(Date date, String trainCode);
+
+    /**
+     * 根据车次座位类型查询座位数量
+     * @param date
+     * @param trainCode
+     * @param seatType
+     * @return
+     */
+    public int countSeat(Date date, String trainCode, String seatType);
 }
