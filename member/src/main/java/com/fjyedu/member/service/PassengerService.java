@@ -5,6 +5,8 @@ import com.fjyedu.member.req.PassengerQueryReq;
 import com.fjyedu.member.req.PassengerSaveReq;
 import com.fjyedu.member.resp.PassengerQueryResp;
 
+import java.util.List;
+
 public interface PassengerService {
     /**
      * 新增乘客信息
@@ -25,4 +27,10 @@ public interface PassengerService {
      * @return
      */
     void delete(Long id);
+
+    /**
+     * 查询乘车人
+     * @return
+     */
+    List<PassengerQueryResp> queryMine();
 }

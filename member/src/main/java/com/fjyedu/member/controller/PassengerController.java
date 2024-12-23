@@ -11,6 +11,8 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/passenger")
 public class PassengerController {
@@ -49,6 +51,16 @@ public class PassengerController {
     public CommonResp delete(@PathVariable Long id) {
         passengerService.delete(id);
         return CommonResp.ok();
+    }
+
+    /**
+     * 查询乘车人
+     * @return
+     */
+    @GetMapping("/query-mine")
+    public CommonResp<List<PassengerQueryResp>> queryMine() {
+        List<PassengerQueryResp> list = passengerService.queryMine();
+        return new CommonResp<>(list);
     }
 
 }
