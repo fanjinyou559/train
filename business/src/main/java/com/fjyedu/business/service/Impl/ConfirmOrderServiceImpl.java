@@ -3,6 +3,13 @@ package com.fjyedu.business.service.Impl;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.util.ObjectUtil;
+import com.alibaba.fastjson.JSON;
+import com.fjyedu.business.domain.DailyTrainTicket;
+import com.fjyedu.business.enums.ConfirmOrderStatusEnum;
+import com.fjyedu.business.req.ConfirmOrderDoReq;
+import com.fjyedu.business.req.ConfirmOrderTicketReq;
+import com.fjyedu.business.service.DailyTrainTicketService;
+import com.fjyedu.common.context.LoginMemberContext;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.fjyedu.common.resp.PageResp;
@@ -19,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
 
 
@@ -29,6 +37,9 @@ public class ConfirmOrderServiceImpl implements ConfirmOrderService{
 
     @Autowired
     private ConfirmOrderMapper confirmOrderMapper;
+
+    @Autowired
+    private DailyTrainTicketService dailyTrainTicketService;
 
     public void save(ConfirmOrderSaveReq req) {
         DateTime now = DateTime.now();
@@ -68,5 +79,42 @@ public class ConfirmOrderServiceImpl implements ConfirmOrderService{
 
     public void delete(Long id) {
         confirmOrderMapper.deleteByPrimaryKey(id);
+    }
+
+
+    /**
+     * 确认订单接口
+     * @param req
+     */
+    @Override
+    public void doConfirm(ConfirmOrderDoReq req) {
+        // 省略业务数据校验
+
+        // 保存确认订单表，状态初始
+        DateTime now = DateTime.now();
+
+        Date date = req.getDate();
+        String trainCode = req.getTrainCode();
+        String start = req.getStart();
+        String end = req.getEnd();
+        List<ConfirmOrderTicketReq> tickets = req.getTickets();
+        ConfirmOrder confirmOrder = new ConfirmOrder();
+        confirmOrder.setId(SnowUtil.getSnowflakeNextId());
+        confirmOrder.setCreateTime(now);
+        confirmOrder.setUpdateTime(now);
+        confirmOrder.setMemberId(LoginMemberContext.getId());
+        confirmOrder.setDate(date);
+        confirmOrder.setTrainCode(trainCode);
+        confirmOrder.setStart(start);
+        confirmOrder.setEnd(end);
+        confirmOrder.setDailyTrainTicketId(req.getDailyTrainTicketId());
+        confirmOrder.setStatus(ConfirmOrderStatusEnum.INIT.getCode());
+        confirmOrder.setTickets(JSON.toJSONString(tickets));
+        confirmOrderMapper.insert(confirmOrder);
+
+        // 查出余票记录 , 得到真实余票库存
+        DailyTrainTicket dailyTrainTicket = dailyTrainTicketService.selectByUnique(date, trainCode, start, end);
+        LOG.info("[查出余票记录]: {}",dailyTrainTicket);
+
     }
 }

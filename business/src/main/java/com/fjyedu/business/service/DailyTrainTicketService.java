@@ -1,6 +1,7 @@
 package com.fjyedu.business.service;
 
 import com.fjyedu.business.domain.DailyTrain;
+import com.fjyedu.business.domain.DailyTrainTicket;
 import com.fjyedu.common.resp.PageResp;
 import com.fjyedu.business.req.DailyTrainTicketQueryReq;
 import com.fjyedu.business.req.DailyTrainTicketSaveReq;
@@ -36,4 +37,14 @@ public interface DailyTrainTicketService {
      * @param trainCode
      */
     public void genDaily(DailyTrain dailyTrain, Date date, String trainCode);
+
+    /**
+     * 根据唯一键查询车票信息
+     * @param date
+     * @param trainCode
+     * @param start
+     * @param end
+     * @return
+     */
+    public DailyTrainTicket selectByUnique(Date date, String trainCode, String start, String end);
 }

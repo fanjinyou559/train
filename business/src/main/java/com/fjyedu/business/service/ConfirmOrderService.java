@@ -1,5 +1,6 @@
 package com.fjyedu.business.service;
 
+import com.fjyedu.business.req.ConfirmOrderDoReq;
 import com.fjyedu.common.resp.PageResp;
 import com.fjyedu.business.req.ConfirmOrderQueryReq;
 import com.fjyedu.business.req.ConfirmOrderSaveReq;
@@ -25,4 +26,10 @@ public interface ConfirmOrderService {
      * @return
      */
     void delete(Long id);
+
+    /**
+     * 确认订单接口
+     * @param req
+     */
+    void doConfirm(ConfirmOrderDoReq req);
 }
